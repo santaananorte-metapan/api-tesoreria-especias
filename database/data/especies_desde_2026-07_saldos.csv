@@ -1,0 +1,416 @@
+fecha,tipo,distrito,tipo_especie,valor,serie,del,al,cantidad
+2026-06-30,saldo_anterior,D01,"Fondo Vialidad",0.57,C,33696,34000,305
+2026-06-30,saldo_anterior,D01,"Fondo Vialidad",1.14,C,38506,38550,45
+2026-06-30,saldo_anterior,D01,"Fondo Vialidad",3.43,C,132979,133200,222
+2026-06-30,saldo_anterior,D01,"Fondo Vialidad",3.43,C,257801,260800,3000
+2026-07-31,saldo_final,D01,"Fondo Vialidad",0.57,C,33696,34000,305
+2026-07-31,saldo_final,D01,"Fondo Vialidad",1.14,C,38506,38550,45
+2026-07-31,saldo_final,D01,"Fondo Vialidad",3.43,C,257836,257900,65
+2026-07-31,saldo_final,D01,"Fondo Vialidad",3.43,C,258796,259083,288
+2026-07-31,saldo_final,D01,"Fondo Vialidad",3.43,C,259088,260800,1713
+2026-07-31,saldo_anterior,D01,"Fondo Vialidad",0.57,C,33696,34000,305
+2026-07-31,saldo_anterior,D01,"Fondo Vialidad",1.14,C,38506,38550,45
+2026-07-31,saldo_anterior,D01,"Fondo Vialidad",3.43,C,257836,257900,65
+2026-07-31,saldo_anterior,D01,"Fondo Vialidad",3.43,C,258796,259083,288
+2026-07-31,saldo_anterior,D01,"Fondo Vialidad",3.43,C,259088,260800,1713
+2026-08-31,saldo_final,D01,"Fondo Vialidad",0.57,C,33696,34000,305
+2026-08-31,saldo_final,D01,"Fondo Vialidad",1.14,C,38506,38550,45
+2026-08-31,saldo_final,D01,"Fondo Vialidad",3.43,C,257873,257900,28
+2026-08-31,saldo_final,D01,"Fondo Vialidad",3.43,C,258796,259083,288
+2026-08-31,saldo_final,D01,"Fondo Vialidad",3.43,C,259088,260800,1713
+2026-08-31,saldo_anterior,D01,"Fondo Vialidad",0.57,C,33696,34000,305
+2026-08-31,saldo_anterior,D01,"Fondo Vialidad",1.14,C,38506,38550,45
+2026-08-31,saldo_anterior,D01,"Fondo Vialidad",3.43,C,257873,257900,28
+2026-08-31,saldo_anterior,D01,"Fondo Vialidad",3.43,C,258796,259083,288
+2026-08-31,saldo_anterior,D01,"Fondo Vialidad",3.43,C,259088,260800,1713
+2026-09-30,saldo_final,D01,"Fondo Vialidad",0.57,C,33696,34000,305
+2026-09-30,saldo_final,D01,"Fondo Vialidad",1.14,C,38506,38550,45
+2026-09-30,saldo_final,D01,"Fondo Vialidad",3.43,C,259051,259083,33
+2026-09-30,saldo_final,D01,"Fondo Vialidad",3.43,C,259088,260800,1713
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",0.12,Z,765249,800000,34752
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",0.12,X,840001,980000,140000
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",0.15,C,40597,260000,219404
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",0.15,B,980001,1000000,20000
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",0.50,D,335624,340000,4377
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",0.50,D,580001,650000,70000
+2026-06-30,saldo_anterior,D01,"Tiquetes de Mercado",1.00,B,836257,840000,3744
+2026-07-31,saldo_final,D01,"Tiquetes de Mercado",0.12,Z,765249,800000,34752
+2026-07-31,saldo_final,D01,"Tiquetes de Mercado",0.12,X,840001,980000,140000
+2026-07-31,saldo_final,D01,"Tiquetes de Mercado",0.15,C,63495,260000,196506
+2026-07-31,saldo_final,D01,"Tiquetes de Mercado",0.15,B,980001,1000000,20000
+2026-07-31,saldo_final,D01,"Tiquetes de Mercado",0.50,D,583577,650000,66424
+2026-07-31,saldo_final,D01,"Tiquetes de Mercado",1.00,B,836667,840000,3334
+2026-07-31,saldo_anterior,D01,"Tiquetes de Mercado",0.12,Z,765249,800000,34752
+2026-07-31,saldo_anterior,D01,"Tiquetes de Mercado",0.12,X,840001,980000,140000
+2026-07-31,saldo_anterior,D01,"Tiquetes de Mercado",0.15,C,63495,260000,196506
+2026-07-31,saldo_anterior,D01,"Tiquetes de Mercado",0.15,B,980001,1000000,20000
+2026-07-31,saldo_anterior,D01,"Tiquetes de Mercado",0.50,D,583577,650000,66424
+2026-07-31,saldo_anterior,D01,"Tiquetes de Mercado",1.00,B,836667,840000,3334
+2026-08-31,saldo_final,D01,"Tiquetes de Mercado",0.12,Z,765249,800000,34752
+2026-08-31,saldo_final,D01,"Tiquetes de Mercado",0.12,X,840001,980000,140000
+2026-08-31,saldo_final,D01,"Tiquetes de Mercado",0.15,C,82609,260000,177392
+2026-08-31,saldo_final,D01,"Tiquetes de Mercado",0.15,B,980001,1000000,20000
+2026-08-31,saldo_final,D01,"Tiquetes de Mercado",0.50,D,591149,650000,58852
+2026-08-31,saldo_final,D01,"Tiquetes de Mercado",1.00,B,837001,840000,3000
+2026-08-31,saldo_anterior,D01,"Tiquetes de Mercado",0.12,Z,765249,800000,34752
+2026-08-31,saldo_anterior,D01,"Tiquetes de Mercado",0.12,X,840001,980000,140000
+2026-08-31,saldo_anterior,D01,"Tiquetes de Mercado",0.15,C,82609,260000,177392
+2026-08-31,saldo_anterior,D01,"Tiquetes de Mercado",0.15,B,980001,1000000,20000
+2026-08-31,saldo_anterior,D01,"Tiquetes de Mercado",0.50,D,591149,650000,58852
+2026-08-31,saldo_anterior,D01,"Tiquetes de Mercado",1.00,B,837001,840000,3000
+2026-09-30,saldo_final,D01,"Tiquetes de Mercado",0.12,Z,765249,800000,34752
+2026-09-30,saldo_final,D01,"Tiquetes de Mercado",0.12,X,840001,980000,140000
+2026-09-30,saldo_final,D01,"Tiquetes de Mercado",0.15,C,107376,260000,152625
+2026-09-30,saldo_final,D01,"Tiquetes de Mercado",0.15,B,980001,1000000,20000
+2026-09-30,saldo_final,D01,"Tiquetes de Mercado",0.50,D,598676,650000,51325
+2026-09-30,saldo_final,D01,"Tiquetes de Mercado",1.00,B,837391,840000,2610
+2026-06-30,saldo_anterior,D01,"Tiquetes Servicio de Báscula",0.50,A,16291,20000,3710
+2026-07-31,saldo_final,D01,"Tiquetes Servicio de Báscula",0.50,A,16486,20000,3515
+2026-07-31,saldo_anterior,D01,"Tiquetes Servicio de Báscula",0.50,A,16486,20000,3515
+2026-08-31,saldo_final,D01,"Tiquetes Servicio de Báscula",0.50,A,16602,20000,3399
+2026-08-31,saldo_anterior,D01,"Tiquetes Servicio de Báscula",0.50,A,16602,20000,3399
+2026-09-30,saldo_final,D01,"Tiquetes Servicio de Báscula",0.50,A,17018,20000,2983
+2026-06-30,saldo_anterior,D01,"Cartas de Venta Continua",,A,139071,140150,1080
+2026-06-30,saldo_anterior,D01,"Cartas de Venta Continua",,A,299511,309500,9990
+2026-06-30,saldo_anterior,D01,"Cartas de Venta Continua",,A,265651,265660,10
+2026-07-31,saldo_final,D01,"Cartas de Venta Continua",,A,140001,140150,150
+2026-07-31,saldo_final,D01,"Cartas de Venta Continua",,A,301021,309500,8480
+2026-07-31,saldo_anterior,D01,"Cartas de Venta Continua",,A,140001,140150,150
+2026-07-31,saldo_anterior,D01,"Cartas de Venta Continua",,A,301021,309500,8480
+2026-08-31,saldo_final,D01,"Cartas de Venta Continua",,A,302762,309500,6739
+2026-08-31,saldo_anterior,D01,"Cartas de Venta Continua",,A,302762,309500,6739
+2026-09-30,saldo_final,D01,"Cartas de Venta Continua",,A,304853,309500,4648
+2026-06-30,saldo_anterior,D01,"Tarjetas para Carnet de Identificación",0.30,A,41137,41300,164
+2026-06-30,saldo_anterior,D01,"Tarjetas para Carnet de Identificación",0.30,A,66201,66700,500
+2026-07-31,saldo_final,D01,"Tarjetas para Carnet de Identificación",0.30,A,66214,66700,487
+2026-07-31,saldo_anterior,D01,"Tarjetas para Carnet de Identificación",0.30,A,66214,66700,487
+2026-08-31,saldo_final,D01,"Tarjetas para Carnet de Identificación",0.30,A,66338,66700,363
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,C,901448,905000,3553
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,237501,255000,17500
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,C,910378,915000,4623
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,255001,272500,17500
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,273323,287500,14178
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900236,900238,3
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900269,900271,3
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900273,900276,4
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900279,900279,1
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900310,900320,11
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900329,902400,2072
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,D,432949,437500,4552
+2026-06-30,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,145001,150000,5000
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,C,903514,905000,1487
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,237501,255000,17500
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,C,912147,915000,2854
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,255001,272500,17500
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,276163,287500,11338
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900236,900238,3
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900269,900271,3
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900273,900276,4
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900279,900279,1
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900310,900320,11
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900329,902400,2072
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,D,433485,437500,4016
+2026-07-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,145001,150000,5000
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,C,903514,905000,1487
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,237501,255000,17500
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,C,912147,915000,2854
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,255001,272500,17500
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,276163,287500,11338
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900236,900238,3
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900269,900271,3
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900273,900276,4
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900279,900279,1
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900310,900320,11
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,U,900329,902400,2072
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,D,433485,437500,4016
+2026-07-31,saldo_anterior,D01,"Fórmulas 1-ISAM Continua",,E,145001,150000,5000
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,237520,255000,17481
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,C,913773,915000,1228
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,255001,272500,17500
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,278261,287500,9240
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900236,900238,3
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900269,900271,3
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900273,900276,4
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900279,900279,1
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900310,900320,11
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,U,900330,902400,2071
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,D,433939,437500,3562
+2026-08-31,saldo_final,D01,"Fórmulas 1-ISAM Continua",,E,145001,150000,5000
+2026-06-30,saldo_anterior,D01,"Títulos a Perpetuidad",0.53,A,242154,242200,47
+2026-06-30,saldo_anterior,D01,"Títulos a Perpetuidad",0.53,A,249651,249800,150
+2026-07-31,saldo_final,D01,"Títulos a Perpetuidad",0.53,A,242176,242200,25
+2026-07-31,saldo_final,D01,"Títulos a Perpetuidad",0.53,A,249651,249800,150
+2026-07-31,saldo_anterior,D01,"Títulos a Perpetuidad",0.53,A,242176,242200,25
+2026-07-31,saldo_anterior,D01,"Títulos a Perpetuidad",0.53,A,249651,249800,150
+2026-08-31,saldo_final,D01,"Títulos a Perpetuidad",0.53,A,242198,242200,3
+2026-08-31,saldo_final,D01,"Títulos a Perpetuidad",0.53,A,249651,249800,150
+2026-06-30,saldo_anterior,D01,"Guías de Conducción de Ganado",,A,45010,49650,4641
+2026-07-31,saldo_final,D01,"Guías de Conducción de Ganado",,A,45203,49650,4448
+2026-07-31,saldo_anterior,D01,"Guías de Conducción de Ganado",,A,45203,49650,4448
+2026-08-31,saldo_final,D01,"Guías de Conducción de Ganado",,A,45374,49650,4277
+2026-06-30,saldo_anterior,D02,"Fondo Vialidad",0.57,C,38101,38300,200
+2026-06-30,saldo_anterior,D02,"Fondo Vialidad",3.43,C,999208,999300,93
+2026-06-30,saldo_anterior,D02,"Fondo Vialidad",3.43,C,133801,133900,100
+2026-06-30,saldo_anterior,D02,"Fondo Vialidad",3.43,C,227601,227700,100
+2026-06-30,saldo_anterior,D02,"Fondo Vialidad",3.43,C,133240,133300,61
+2026-07-31,saldo_final,D02,"Fondo Vialidad",0.57,C,38101,38300,200
+2026-07-31,saldo_final,D02,"Fondo Vialidad",3.43,C,999208,999300,93
+2026-07-31,saldo_final,D02,"Fondo Vialidad",3.43,C,133801,133900,100
+2026-07-31,saldo_final,D02,"Fondo Vialidad",3.43,C,227601,227700,100
+2026-07-31,saldo_final,D02,"Fondo Vialidad",3.43,C,133241,133300,60
+2026-07-31,saldo_anterior,D02,"Fondo Vialidad",0.57,C,38101,38300,200
+2026-07-31,saldo_anterior,D02,"Fondo Vialidad",3.43,C,999208,999300,93
+2026-07-31,saldo_anterior,D02,"Fondo Vialidad",3.43,C,133801,133900,100
+2026-07-31,saldo_anterior,D02,"Fondo Vialidad",3.43,C,227601,227700,100
+2026-07-31,saldo_anterior,D02,"Fondo Vialidad",3.43,C,133241,133300,60
+2026-08-31,saldo_final,D02,"Fondo Vialidad",0.57,C,38101,38300,200
+2026-08-31,saldo_final,D02,"Fondo Vialidad",3.43,C,999208,999300,93
+2026-08-31,saldo_final,D02,"Fondo Vialidad",3.43,C,133801,133900,100
+2026-08-31,saldo_final,D02,"Fondo Vialidad",3.43,C,227601,227700,100
+2026-08-31,saldo_final,D02,"Fondo Vialidad",3.43,C,133241,133300,60
+2026-06-30,saldo_anterior,D02,"Cartas de Venta Continua",,A,309612,314000,4389
+2026-07-31,saldo_final,D02,"Cartas de Venta Continua",,A,309966,314000,4035
+2026-07-31,saldo_anterior,D02,"Cartas de Venta Continua",,A,309966,314000,4035
+2026-08-31,saldo_final,D02,"Cartas de Venta Continua",,A,310288,314000,3713
+2026-06-30,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,367890,367900,11
+2026-06-30,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,16401,16500,100
+2026-06-30,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,31401,31500,100
+2026-06-30,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,66701,66800,100
+2026-07-31,saldo_final,D02,"Tarjetas para Carnet de Identificación",0.30,A,16419,16500,82
+2026-07-31,saldo_final,D02,"Tarjetas para Carnet de Identificación",0.30,A,31401,31500,100
+2026-07-31,saldo_final,D02,"Tarjetas para Carnet de Identificación",0.30,A,66701,66800,100
+2026-07-31,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,16419,16500,82
+2026-07-31,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,31401,31500,100
+2026-07-31,saldo_anterior,D02,"Tarjetas para Carnet de Identificación",0.30,A,66701,66800,100
+2026-08-31,saldo_final,D02,"Tarjetas para Carnet de Identificación",0.30,A,16421,16500,80
+2026-08-31,saldo_final,D02,"Tarjetas para Carnet de Identificación",0.30,A,31401,31500,100
+2026-08-31,saldo_final,D02,"Tarjetas para Carnet de Identificación",0.30,A,66701,66800,100
+2026-06-30,saldo_anterior,D02,"Fórmulas 1-ISAM Plana",,L,139339,139500,162
+2026-07-31,saldo_final,D02,"Fórmulas 1-ISAM Plana",,L,139339,139500,162
+2026-07-31,saldo_anterior,D02,"Fórmulas 1-ISAM Plana",,L,139339,139500,162
+2026-08-31,saldo_final,D02,"Fórmulas 1-ISAM Plana",,L,139339,139500,162
+2026-06-30,saldo_anterior,D02,"Fórmulas 1-ISAM Continua",,D,26614,30000,3387
+2026-06-30,saldo_anterior,D02,"Fórmulas 1-ISAM Continua",,E,150001,155000,5000
+2026-06-30,saldo_anterior,D02,"Fórmulas 1-ISAM Continua",,E,217501,227500,10000
+2026-07-31,saldo_final,D02,"Fórmulas 1-ISAM Continua",,D,27170,30000,2831
+2026-07-31,saldo_final,D02,"Fórmulas 1-ISAM Continua",,E,150001,155000,5000
+2026-07-31,saldo_final,D02,"Fórmulas 1-ISAM Continua",,E,217501,227500,10000
+2026-07-31,saldo_anterior,D02,"Fórmulas 1-ISAM Continua",,D,27170,30000,2831
+2026-07-31,saldo_anterior,D02,"Fórmulas 1-ISAM Continua",,E,150001,155000,5000
+2026-07-31,saldo_anterior,D02,"Fórmulas 1-ISAM Continua",,E,217501,227500,10000
+2026-08-31,saldo_final,D02,"Fórmulas 1-ISAM Continua",,D,27626,30000,2375
+2026-08-31,saldo_final,D02,"Fórmulas 1-ISAM Continua",,E,150001,155000,5000
+2026-08-31,saldo_final,D02,"Fórmulas 1-ISAM Continua",,E,217501,227500,10000
+2026-06-30,saldo_anterior,D02,"Títulos a Perpetuidad",0.53,A,234328,234400,73
+2026-06-30,saldo_anterior,D02,"Títulos a Perpetuidad",0.53,A,242601,242650,50
+2026-06-30,saldo_anterior,D02,"Títulos a Perpetuidad",0.53,A,249801,249850,50
+2026-07-31,saldo_final,D02,"Títulos a Perpetuidad",0.53,A,234328,234400,73
+2026-07-31,saldo_final,D02,"Títulos a Perpetuidad",0.53,A,242601,242650,50
+2026-07-31,saldo_final,D02,"Títulos a Perpetuidad",0.53,A,249801,249850,50
+2026-07-31,saldo_anterior,D02,"Títulos a Perpetuidad",0.53,A,234328,234400,73
+2026-07-31,saldo_anterior,D02,"Títulos a Perpetuidad",0.53,A,242601,242650,50
+2026-07-31,saldo_anterior,D02,"Títulos a Perpetuidad",0.53,A,249801,249850,50
+2026-08-31,saldo_final,D02,"Títulos a Perpetuidad",0.53,A,234330,234400,71
+2026-08-31,saldo_final,D02,"Títulos a Perpetuidad",0.53,A,242601,242650,50
+2026-08-31,saldo_final,D02,"Títulos a Perpetuidad",0.53,A,249801,249850,50
+2026-06-30,saldo_anterior,D02,"Boletos de Cobro de Material Pétreo",0.06,A,1851,2000,150
+2026-07-31,saldo_final,D02,"Boletos de Cobro de Material Pétreo",0.06,A,1851,2000,150
+2026-07-31,saldo_anterior,D02,"Boletos de Cobro de Material Pétreo",0.06,A,1851,2000,150
+2026-08-31,saldo_final,D02,"Boletos de Cobro de Material Pétreo",0.06,A,1851,2000,150
+2026-06-30,saldo_anterior,D02,"Tarjetas de Inmuebles",0.26,A,98903,98904,2
+2026-06-30,saldo_anterior,D02,"Tarjetas de Inmuebles",0.26,A,21601,21700,100
+2026-06-30,saldo_anterior,D02,"Tarjetas de Inmuebles",0.26,A,29451,29550,100
+2026-07-31,saldo_final,D02,"Tarjetas de Inmuebles",0.26,A,98903,98904,2
+2026-07-31,saldo_final,D02,"Tarjetas de Inmuebles",0.26,A,21601,21700,100
+2026-07-31,saldo_final,D02,"Tarjetas de Inmuebles",0.26,A,29451,29550,100
+2026-07-31,saldo_anterior,D02,"Tarjetas de Inmuebles",0.26,A,98903,98904,2
+2026-07-31,saldo_anterior,D02,"Tarjetas de Inmuebles",0.26,A,21601,21700,100
+2026-07-31,saldo_anterior,D02,"Tarjetas de Inmuebles",0.26,A,29451,29550,100
+2026-08-31,saldo_final,D02,"Tarjetas de Inmuebles",0.26,A,98903,98904,2
+2026-08-31,saldo_final,D02,"Tarjetas de Inmuebles",0.26,A,21601,21700,100
+2026-08-31,saldo_final,D02,"Tarjetas de Inmuebles",0.26,A,29451,29550,100
+2026-06-30,saldo_anterior,D02,"Tarjetas de Empresa",0.26,A,24501,24600,100
+2026-07-31,saldo_final,D02,"Tarjetas de Empresa",0.26,A,24501,24600,100
+2026-07-31,saldo_anterior,D02,"Tarjetas de Empresa",0.26,A,24501,24600,100
+2026-08-31,saldo_final,D02,"Tarjetas de Empresa",0.26,A,24501,24600,100
+2026-06-30,saldo_anterior,D02,"Guías de Conducción de Ganado",,A,44531,44800,270
+2026-07-31,saldo_final,D02,"Guías de Conducción de Ganado",,A,44549,44800,252
+2026-07-31,saldo_anterior,D02,"Guías de Conducción de Ganado",,A,44549,44800,252
+2026-08-31,saldo_final,D02,"Guías de Conducción de Ganado",,A,44569,44800,232
+2026-06-30,saldo_anterior,D03,"Fondo Vialidad",3.43,C,555478,555500,23
+2026-06-30,saldo_anterior,D03,"Fondo Vialidad",3.43,C,763880,763900,21
+2026-06-30,saldo_anterior,D03,"Fondo Vialidad",3.43,C,227301,227400,100
+2026-06-30,saldo_anterior,D03,"Fondo Vialidad",3.43,C,261101,261200,100
+2026-07-31,saldo_final,D03,"Fondo Vialidad",3.43,C,555479,555500,22
+2026-07-31,saldo_final,D03,"Fondo Vialidad",3.43,C,763880,763900,21
+2026-07-31,saldo_final,D03,"Fondo Vialidad",3.43,C,227301,227400,100
+2026-07-31,saldo_final,D03,"Fondo Vialidad",3.43,C,261101,261200,100
+2026-07-31,saldo_anterior,D03,"Fondo Vialidad",3.43,C,555479,555500,22
+2026-07-31,saldo_anterior,D03,"Fondo Vialidad",3.43,C,763880,763900,21
+2026-07-31,saldo_anterior,D03,"Fondo Vialidad",3.43,C,227301,227400,100
+2026-07-31,saldo_anterior,D03,"Fondo Vialidad",3.43,C,261101,261200,100
+2026-08-31,saldo_final,D03,"Fondo Vialidad",3.43,C,555479,555500,22
+2026-08-31,saldo_final,D03,"Fondo Vialidad",3.43,C,763880,763900,21
+2026-08-31,saldo_final,D03,"Fondo Vialidad",3.43,C,227301,227400,100
+2026-08-31,saldo_final,D03,"Fondo Vialidad",3.43,C,261101,261200,100
+2026-06-30,saldo_anterior,D03,"Tiquetes de Mercado",0.15,G,719001,720000,1000
+2026-06-30,saldo_anterior,D03,"Tiquetes de Mercado",1.00,B,840201,841000,800
+2026-06-30,saldo_anterior,D03,"Tiquetes de Mercado",1.00,B,841019,844000,2982
+2026-06-30,saldo_anterior,D03,"Tiquetes de Mercado",1.00,B,844141,850000,5860
+2026-07-31,saldo_final,D03,"Tiquetes de Mercado",0.15,G,719001,720000,1000
+2026-07-31,saldo_final,D03,"Tiquetes de Mercado",1.00,B,840201,841000,800
+2026-07-31,saldo_final,D03,"Tiquetes de Mercado",1.00,B,841019,844000,2982
+2026-07-31,saldo_final,D03,"Tiquetes de Mercado",1.00,B,844141,850000,5860
+2026-07-31,saldo_anterior,D03,"Tiquetes de Mercado",0.15,G,719001,720000,1000
+2026-07-31,saldo_anterior,D03,"Tiquetes de Mercado",1.00,B,840201,841000,800
+2026-07-31,saldo_anterior,D03,"Tiquetes de Mercado",1.00,B,841019,844000,2982
+2026-07-31,saldo_anterior,D03,"Tiquetes de Mercado",1.00,B,844141,850000,5860
+2026-08-31,saldo_final,D03,"Tiquetes de Mercado",0.15,G,719001,720000,1000
+2026-08-31,saldo_final,D03,"Tiquetes de Mercado",1.00,B,840201,841000,800
+2026-08-31,saldo_final,D03,"Tiquetes de Mercado",1.00,B,841019,844000,2982
+2026-08-31,saldo_final,D03,"Tiquetes de Mercado",1.00,B,844141,850000,5860
+2026-06-30,saldo_anterior,D03,"Cartas de Venta Continua",,A,19754,21350,1597
+2026-06-30,saldo_anterior,D03,"Cartas de Venta Continua",,A,140151,143900,3750
+2026-06-30,saldo_anterior,D03,"Cartas de Venta Continua",,A,317751,320750,3000
+2026-07-31,saldo_final,D03,"Cartas de Venta Continua",,A,20187,21350,1164
+2026-07-31,saldo_final,D03,"Cartas de Venta Continua",,A,140151,143900,3750
+2026-07-31,saldo_final,D03,"Cartas de Venta Continua",,A,317751,320750,3000
+2026-07-31,saldo_anterior,D03,"Cartas de Venta Continua",,A,20187,21350,1164
+2026-07-31,saldo_anterior,D03,"Cartas de Venta Continua",,A,140151,143900,3750
+2026-07-31,saldo_anterior,D03,"Cartas de Venta Continua",,A,317751,320750,3000
+2026-08-31,saldo_final,D03,"Cartas de Venta Continua",,A,20636,21350,715
+2026-08-31,saldo_final,D03,"Cartas de Venta Continua",,A,140151,143900,3750
+2026-08-31,saldo_final,D03,"Cartas de Venta Continua",,A,317751,320750,3000
+2026-06-30,saldo_anterior,D03,"Fórmulas 1-ISAM Continua",,C,933571,937500,3930
+2026-06-30,saldo_anterior,D03,"Fórmulas 1-ISAM Continua",,E,160001,165000,5000
+2026-06-30,saldo_anterior,D03,"Fórmulas 1-ISAM Continua",,E,235001,237500,2500
+2026-07-31,saldo_final,D03,"Fórmulas 1-ISAM Continua",,C,934240,937500,3261
+2026-07-31,saldo_final,D03,"Fórmulas 1-ISAM Continua",,E,160001,165000,5000
+2026-07-31,saldo_final,D03,"Fórmulas 1-ISAM Continua",,E,235001,237500,2500
+2026-07-31,saldo_anterior,D03,"Fórmulas 1-ISAM Continua",,C,934240,937500,3261
+2026-07-31,saldo_anterior,D03,"Fórmulas 1-ISAM Continua",,E,160001,165000,5000
+2026-07-31,saldo_anterior,D03,"Fórmulas 1-ISAM Continua",,E,235001,237500,2500
+2026-08-31,saldo_final,D03,"Fórmulas 1-ISAM Continua",,C,934838,937500,2663
+2026-08-31,saldo_final,D03,"Fórmulas 1-ISAM Continua",,E,160001,165000,5000
+2026-08-31,saldo_final,D03,"Fórmulas 1-ISAM Continua",,E,235001,237500,2500
+2026-06-30,saldo_anterior,D03,"Títulos a Perpetuidad",0.53,,195346,195350,5
+2026-06-30,saldo_anterior,D03,"Títulos a Perpetuidad",0.53,A,233901,234000,100
+2026-06-30,saldo_anterior,D03,"Títulos a Perpetuidad",0.53,A,242201,242250,50
+2026-07-31,saldo_final,D03,"Títulos a Perpetuidad",0.53,,195347,195350,4
+2026-07-31,saldo_final,D03,"Títulos a Perpetuidad",0.53,A,233901,234000,100
+2026-07-31,saldo_final,D03,"Títulos a Perpetuidad",0.53,A,242201,242250,50
+2026-07-31,saldo_anterior,D03,"Títulos a Perpetuidad",0.53,,195347,195350,4
+2026-07-31,saldo_anterior,D03,"Títulos a Perpetuidad",0.53,A,233901,234000,100
+2026-07-31,saldo_anterior,D03,"Títulos a Perpetuidad",0.53,A,242201,242250,50
+2026-08-31,saldo_final,D03,"Títulos a Perpetuidad",0.53,,195349,195350,2
+2026-08-31,saldo_final,D03,"Títulos a Perpetuidad",0.53,A,233901,234000,100
+2026-08-31,saldo_final,D03,"Títulos a Perpetuidad",0.53,A,242201,242250,50
+2026-06-30,saldo_anterior,D03,"Guías de Conducción de Ganado",,A,44846,45000,155
+2026-07-31,saldo_final,D03,"Guías de Conducción de Ganado",,A,44869,45000,132
+2026-07-31,saldo_anterior,D03,"Guías de Conducción de Ganado",,A,44869,45000,132
+2026-08-31,saldo_final,D03,"Guías de Conducción de Ganado",,A,44879,45000,122
+2026-06-30,saldo_anterior,D03,"Tarjetas para Carnet de Identificación",0.30,A,67204,67300,97
+2026-07-31,saldo_final,D03,"Tarjetas para Carnet de Identificación",0.30,A,67204,67300,97
+2026-07-31,saldo_anterior,D03,"Tarjetas para Carnet de Identificación",0.30,A,67204,67300,97
+2026-08-31,saldo_final,D03,"Tarjetas para Carnet de Identificación",0.30,A,67224,67300,77
+2026-06-30,saldo_anterior,D04,"Fondo Vialidad",3.43,C,85611,85700,90
+2026-06-30,saldo_anterior,D04,"Fondo Vialidad",3.43,C,133301,133800,500
+2026-06-30,saldo_anterior,D04,"Fondo Vialidad",3.43,C,260801,261100,300
+2026-07-31,saldo_final,D04,"Fondo Vialidad",3.43,C,85637,85700,64
+2026-07-31,saldo_final,D04,"Fondo Vialidad",3.43,C,133301,133800,500
+2026-07-31,saldo_final,D04,"Fondo Vialidad",3.43,C,260801,261100,300
+2026-07-31,saldo_anterior,D04,"Fondo Vialidad",3.43,C,85637,85700,64
+2026-07-31,saldo_anterior,D04,"Fondo Vialidad",3.43,C,133301,133800,500
+2026-07-31,saldo_anterior,D04,"Fondo Vialidad",3.43,C,260801,261100,300
+2026-08-31,saldo_final,D04,"Fondo Vialidad",3.43,C,85639,85700,62
+2026-08-31,saldo_final,D04,"Fondo Vialidad",3.43,C,133301,133800,500
+2026-08-31,saldo_final,D04,"Fondo Vialidad",3.43,C,260801,261100,300
+2026-06-30,saldo_anterior,D04,"Tiquetes de Mercado",0.25,E,278421,290000,11580
+2026-06-30,saldo_anterior,D04,"Tiquetes de Mercado",1.00,I,599874,600000,127
+2026-06-30,saldo_anterior,D04,"Tiquetes de Mercado",1.00,I,910001,920000,10000
+2026-06-30,saldo_anterior,D04,"Tiquetes de Mercado",0.25,M,700001,780000,80000
+2026-06-30,saldo_anterior,D04,"Tiquetes de Mercado",1.00,A,240001,250000,10000
+2026-07-31,saldo_final,D04,"Tiquetes de Mercado",0.25,E,283641,290000,6360
+2026-07-31,saldo_final,D04,"Tiquetes de Mercado",1.00,I,911112,920000,8889
+2026-07-31,saldo_final,D04,"Tiquetes de Mercado",0.25,M,700001,780000,80000
+2026-07-31,saldo_final,D04,"Tiquetes de Mercado",1.00,A,240001,250000,10000
+2026-07-31,saldo_anterior,D04,"Tiquetes de Mercado",0.25,E,283641,290000,6360
+2026-07-31,saldo_anterior,D04,"Tiquetes de Mercado",1.00,I,911112,920000,8889
+2026-07-31,saldo_anterior,D04,"Tiquetes de Mercado",0.25,M,700001,780000,80000
+2026-07-31,saldo_anterior,D04,"Tiquetes de Mercado",1.00,A,240001,250000,10000
+2026-08-31,saldo_final,D04,"Tiquetes de Mercado",0.25,E,287901,290000,2100
+2026-08-31,saldo_final,D04,"Tiquetes de Mercado",1.00,I,912526,920000,7475
+2026-08-31,saldo_final,D04,"Tiquetes de Mercado",0.25,M,700001,780000,80000
+2026-08-31,saldo_final,D04,"Tiquetes de Mercado",1.00,A,240001,250000,10000
+2026-06-30,saldo_anterior,D04,"Tarjetas de Control de Mercado",,A,68890,69200,311
+2026-07-31,saldo_final,D04,"Tarjetas de Control de Mercado",,A,68971,69200,230
+2026-07-31,saldo_anterior,D04,"Tarjetas de Control de Mercado",,A,68971,69200,230
+2026-08-31,saldo_final,D04,"Tarjetas de Control de Mercado",,A,69052,69200,149
+2026-06-30,saldo_anterior,D04,"Cartas de Venta Continua",,A,161352,162650,1299
+2026-06-30,saldo_anterior,D04,"Cartas de Venta Continua",,A,314001,317750,3750
+2026-07-31,saldo_final,D04,"Cartas de Venta Continua",,A,161855,162650,796
+2026-07-31,saldo_final,D04,"Cartas de Venta Continua",,A,314001,317750,3750
+2026-07-31,saldo_anterior,D04,"Cartas de Venta Continua",,A,161855,162650,796
+2026-07-31,saldo_anterior,D04,"Cartas de Venta Continua",,A,314001,317750,3750
+2026-08-31,saldo_final,D04,"Cartas de Venta Continua",,A,162336,162650,315
+2026-08-31,saldo_final,D04,"Cartas de Venta Continua",,A,314001,317750,3750
+2026-06-30,saldo_anterior,D04,"Carnet de Menores",0.09,,782001,782100,100
+2026-06-30,saldo_anterior,D04,"Carnet de Menores",0.09,,798701,798800,100
+2026-06-30,saldo_anterior,D04,"Carnet de Menores",0.09,,495499,495600,102
+2026-06-30,saldo_anterior,D04,"Carnet de Menores",0.06,,529981,530000,20
+2026-07-31,saldo_final,D04,"Carnet de Menores",0.09,,782001,782100,100
+2026-07-31,saldo_final,D04,"Carnet de Menores",0.09,,798701,798800,100
+2026-07-31,saldo_final,D04,"Carnet de Menores",0.09,,495499,495600,102
+2026-07-31,saldo_final,D04,"Carnet de Menores",0.06,,529981,530000,20
+2026-07-31,saldo_anterior,D04,"Carnet de Menores",0.09,,782001,782100,100
+2026-07-31,saldo_anterior,D04,"Carnet de Menores",0.09,,798701,798800,100
+2026-07-31,saldo_anterior,D04,"Carnet de Menores",0.09,,495499,495600,102
+2026-07-31,saldo_anterior,D04,"Carnet de Menores",0.06,,529981,530000,20
+2026-08-31,saldo_final,D04,"Carnet de Menores",0.09,,782001,782100,100
+2026-08-31,saldo_final,D04,"Carnet de Menores",0.09,,798701,798800,100
+2026-08-31,saldo_final,D04,"Carnet de Menores",0.09,,495499,495600,102
+2026-08-31,saldo_final,D04,"Carnet de Menores",0.06,,529981,530000,20
+2026-06-30,saldo_anterior,D04,"Tarjetas para Carnet de Identificación",0.30,,48392,48600,209
+2026-06-30,saldo_anterior,D04,"Tarjetas para Carnet de Identificación",0.30,A,66801,67200,400
+2026-07-31,saldo_final,D04,"Tarjetas para Carnet de Identificación",0.30,,48440,48600,161
+2026-07-31,saldo_final,D04,"Tarjetas para Carnet de Identificación",0.30,A,66801,67200,400
+2026-07-31,saldo_anterior,D04,"Tarjetas para Carnet de Identificación",0.30,,48440,48600,161
+2026-07-31,saldo_anterior,D04,"Tarjetas para Carnet de Identificación",0.30,A,66801,67200,400
+2026-08-31,saldo_final,D04,"Tarjetas para Carnet de Identificación",0.30,,48456,48600,145
+2026-08-31,saldo_final,D04,"Tarjetas para Carnet de Identificación",0.30,A,66801,67200,400
+2026-06-30,saldo_anterior,D04,"Avisos de Cobro Común",0.10,P,475799,480000,4202
+2026-07-31,saldo_final,D04,"Avisos de Cobro Común",0.10,P,475799,480000,4202
+2026-07-31,saldo_anterior,D04,"Avisos de Cobro Común",0.10,P,475799,480000,4202
+2026-08-31,saldo_final,D04,"Avisos de Cobro Común",0.10,P,475799,480000,4202
+2026-06-30,saldo_anterior,D04,"Fórmulas 1-ISAM Continua",,D,19652,25000,5349
+2026-06-30,saldo_anterior,D04,"Fórmulas 1-ISAM Continua",,E,155001,160000,5000
+2026-06-30,saldo_anterior,D04,"Fórmulas 1-ISAM Continua",,E,227501,235000,7500
+2026-07-31,saldo_final,D04,"Fórmulas 1-ISAM Continua",,D,21069,25000,3932
+2026-07-31,saldo_final,D04,"Fórmulas 1-ISAM Continua",,E,155001,160000,5000
+2026-07-31,saldo_final,D04,"Fórmulas 1-ISAM Continua",,E,227501,235000,7500
+2026-07-31,saldo_anterior,D04,"Fórmulas 1-ISAM Continua",,D,21069,25000,3932
+2026-07-31,saldo_anterior,D04,"Fórmulas 1-ISAM Continua",,E,155001,160000,5000
+2026-07-31,saldo_anterior,D04,"Fórmulas 1-ISAM Continua",,E,227501,235000,7500
+2026-08-31,saldo_final,D04,"Fórmulas 1-ISAM Continua",,D,22448,25000,2553
+2026-08-31,saldo_final,D04,"Fórmulas 1-ISAM Continua",,E,155001,160000,5000
+2026-08-31,saldo_final,D04,"Fórmulas 1-ISAM Continua",,E,227501,235000,7500
+2026-06-30,saldo_anterior,D04,"Títulos a Perpetuidad",0.53,,167773,167800,28
+2026-06-30,saldo_anterior,D04,"Títulos a Perpetuidad",0.53,,219601,219700,100
+2026-06-30,saldo_anterior,D04,"Títulos a Perpetuidad",0.53,A,234001,234300,300
+2026-07-31,saldo_final,D04,"Títulos a Perpetuidad",0.53,,167783,167800,18
+2026-07-31,saldo_final,D04,"Títulos a Perpetuidad",0.53,,219601,219700,100
+2026-07-31,saldo_final,D04,"Títulos a Perpetuidad",0.53,A,234001,234300,300
+2026-07-31,saldo_anterior,D04,"Títulos a Perpetuidad",0.53,,167783,167800,18
+2026-07-31,saldo_anterior,D04,"Títulos a Perpetuidad",0.53,,219601,219700,100
+2026-07-31,saldo_anterior,D04,"Títulos a Perpetuidad",0.53,A,234001,234300,300
+2026-08-31,saldo_final,D04,"Títulos a Perpetuidad",0.53,,167793,167800,8
+2026-08-31,saldo_final,D04,"Títulos a Perpetuidad",0.53,,219601,219700,100
+2026-08-31,saldo_final,D04,"Títulos a Perpetuidad",0.53,A,234001,234300,300
+2026-06-30,saldo_anterior,D04,"Guías de Conducción de Ganado",,A,49749,50000,252
+2026-07-31,saldo_final,D04,"Guías de Conducción de Ganado",,A,49801,50000,200
+2026-07-31,saldo_anterior,D04,"Guías de Conducción de Ganado",,A,49801,50000,200
+2026-08-31,saldo_final,D04,"Guías de Conducción de Ganado",,A,49834,50000,167
+2026-06-30,saldo_anterior,D05,"Fórmulas 1-ISAM Continua",,U,902431,902500,70
+2026-07-31,saldo_final,D05,"Fórmulas 1-ISAM Continua",,U,902431,902500,70
+2026-07-31,saldo_anterior,D05,"Fórmulas 1-ISAM Continua",,U,902431,902500,70
+2026-08-31,saldo_final,D05,"Fórmulas 1-ISAM Continua",,U,902431,902500,70
