@@ -160,7 +160,7 @@ final class Controles
             foreach ($e->denominaciones as $den) {
                 $t = Tarifas::vigente($d->id, $den->id, $fecha);
                 $datos = $fila($e, $den, $t);
-                if (!$datos['hay'] && !($t && $t->orden > 0)) continue;
+                if (!$datos['hay'] && !($t && $t->en_reporte)) continue;
                 $filas[] = $datos + [
                     'valor' => (float) $den->valor, 'orden' => $t?->orden ?: 900,
                     'descripcion' => $t?->descripcion ?: ($e->unidades ? mb_strtoupper($e->nombre) : 'DE $' . number_format((float) $den->valor, 2)),

@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\MovimientoController;
 use App\Http\Controllers\Api\ParaleloController;
 use App\Http\Controllers\Api\PeriodoController;
 use App\Http\Controllers\Api\PoseedorController;
+use App\Http\Controllers\Api\PruebasController;
 use App\Http\Controllers\Api\ReporteController;
 use App\Http\Controllers\Api\RolController;
 use App\Http\Controllers\Api\UsuarioController;
@@ -72,19 +73,25 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
         Route::post('/periodos/{distrito}/{anio}/{mes}/reabrir', [PeriodoController::class, 'reabrir'])->whereNumber(['anio', 'mes']);
     });
     Route::get('/reportes/{tipo}', [ReporteController::class, 'show'])->middleware('permission:sistema.usar');
+    // SOLO PRUEBAS: quitar en producción (botón «Borrar todo» del encabezado)
+    Route::post('/pruebas/borrar-todo', [PruebasController::class, 'borrarTodo'])->middleware('permission:sistema.usar');
     Route::post('/paralelo/comparar', [ParaleloController::class, 'comparar'])->middleware('permission:sistema.usar');
 
     // catálogos, configuración y tarifas
     Route::middleware('permission:sistema.usar')->group(function () {
         Route::get('/admin/especies', [AdminCatalogoController::class, 'especies']);
+        Route::put('/admin/especies-orden', [AdminCatalogoController::class, 'ordenEspecies']);
         Route::post('/admin/especies', [AdminCatalogoController::class, 'guardarEspecie']);
         Route::patch('/admin/especies/{especie}', [AdminCatalogoController::class, 'guardarEspecie']);
         Route::post('/admin/denominaciones', [AdminCatalogoController::class, 'guardarDenominacion']);
         Route::patch('/admin/denominaciones/{denominacion}', [AdminCatalogoController::class, 'guardarDenominacion']);
+        Route::delete('/admin/denominaciones/{denominacion}', [AdminCatalogoController::class, 'eliminarDenominacion']);
         Route::get('/admin/distritos/{distrito}/configuracion', [AdminCatalogoController::class, 'configuracion']);
+        Route::put('/admin/distritos/{distrito}/configuracion-orden', [AdminCatalogoController::class, 'ordenConfiguracion']);
         Route::put('/admin/distritos/{distrito}/configuracion/{especie}', [AdminCatalogoController::class, 'guardarConfiguracion']);
         Route::get('/admin/distritos/{distrito}/tarifas', [AdminCatalogoController::class, 'tarifas']);
         Route::post('/admin/distritos/{distrito}/tarifas/{denominacion}', [AdminCatalogoController::class, 'guardarTarifa']);
+        Route::put('/admin/distritos/{distrito}/tarifas-orden', [AdminCatalogoController::class, 'ordenTarifas']);
     });
 
     // usuarios, roles y permisos
