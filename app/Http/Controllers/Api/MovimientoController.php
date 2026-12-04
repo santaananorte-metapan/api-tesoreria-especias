@@ -39,9 +39,13 @@ class MovimientoController extends Controller
                 ->orWhereHas('destino', fn($p) => $p->whereIn('distrito_id', $permitidos))))
             ->get();
 
+        // entregas de un distrito con el mes cerrado: solo lectura
+        $cerrado = $distritoId && HojaCuadre::periodo($distritoId, $d['anio'], $d['mes'])->cerrado();
+
         return [
-            'fecha_defecto' => min($hasta, today()->toDateString()),
-            'puede_editar' => $distritoId ? $usuario->puedeEditarDistrito($distritoId, $this->permiso($d['grupo'])) : $usuario->can($this->permiso($d['grupo'])),
+            'fecha_defecto' => max($desde, min($hasta, today()->toDateString())),
+            'cerrado' => (bool) $cerrado,
+            'puede_editar' => !$cerrado && ($distritoId ? $usuario->puedeEditarDistrito($distritoId, $this->permiso($d['grupo'])) : $usuario->can($this->permiso($d['grupo']))),
             'filas' => array_merge(self::agrupar($movs), self::borradores($this->clave($d['grupo'], $distritoId, $d['anio'], $d['mes']))),
         ];
     }

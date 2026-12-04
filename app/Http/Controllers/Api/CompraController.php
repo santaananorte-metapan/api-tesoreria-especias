@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Compra;
 use App\Services\RegistroCompras;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 // Compras al M.H.: el administrador decide si ingresan a la bodega general o a la de un distrito.
 class CompraController extends Controller
@@ -33,7 +34,7 @@ class CompraController extends Controller
     {
         abort_unless($request->user()->can('sistema.usar'), 403, 'No tiene permiso para registrar compras.');
         $d = $request->validate([
-            'numero_factura' => ['required', 'string', 'max:50', 'unique:compras,numero_factura'],
+            'numero_factura' => ['required', 'string', 'max:50', Rule::unique('compras', 'numero_factura')->whereNull('deleted_at')],
             'fecha' => ['required', 'date_format:Y-m-d'],
             'poseedor_destino_id' => ['required', 'integer', 'exists:poseedores,id'],
             'observaciones' => ['nullable', 'string', 'max:1000'],

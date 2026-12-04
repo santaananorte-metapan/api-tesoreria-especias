@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BusquedaController;
 use App\Http\Controllers\Api\CatalogoController;
 use App\Http\Controllers\Api\CompraController;
+use App\Http\Controllers\Api\FirmaController;
 use App\Http\Controllers\Api\ContrasenaController;
 use App\Http\Controllers\Api\HojaController;
 use App\Http\Controllers\Api\MovimientoController;
@@ -61,6 +62,7 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
     Route::middleware('permission:sistema.usar')->group(function () {
         Route::post('/poseedores', [PoseedorController::class, 'store']);
         Route::patch('/poseedores/{poseedor}', [PoseedorController::class, 'update']);
+        Route::delete('/poseedores/{poseedor}', [PoseedorController::class, 'destroy']);
     });
 
     // cierre mensual y formularios oficiales
@@ -69,6 +71,7 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
         Route::get('/emitidos/{id}', [PeriodoController::class, 'emitido'])->whereNumber('id');
     });
     Route::middleware('permission:sistema.usar')->group(function () {
+        Route::post('/periodos-todos/{anio}/{mes}/cerrar', [PeriodoController::class, 'cerrarTodos'])->whereNumber(['anio', 'mes']);
         Route::post('/periodos/{distrito}/{anio}/{mes}/cerrar', [PeriodoController::class, 'cerrar'])->whereNumber(['anio', 'mes']);
         Route::post('/periodos/{distrito}/{anio}/{mes}/reabrir', [PeriodoController::class, 'reabrir'])->whereNumber(['anio', 'mes']);
     });
@@ -83,6 +86,7 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
         Route::put('/admin/especies-orden', [AdminCatalogoController::class, 'ordenEspecies']);
         Route::post('/admin/especies', [AdminCatalogoController::class, 'guardarEspecie']);
         Route::patch('/admin/especies/{especie}', [AdminCatalogoController::class, 'guardarEspecie']);
+        Route::delete('/admin/especies/{especie}', [AdminCatalogoController::class, 'eliminarEspecie']);
         Route::post('/admin/denominaciones', [AdminCatalogoController::class, 'guardarDenominacion']);
         Route::patch('/admin/denominaciones/{denominacion}', [AdminCatalogoController::class, 'guardarDenominacion']);
         Route::delete('/admin/denominaciones/{denominacion}', [AdminCatalogoController::class, 'eliminarDenominacion']);
@@ -91,7 +95,17 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
         Route::put('/admin/distritos/{distrito}/configuracion/{especie}', [AdminCatalogoController::class, 'guardarConfiguracion']);
         Route::get('/admin/distritos/{distrito}/tarifas', [AdminCatalogoController::class, 'tarifas']);
         Route::post('/admin/distritos/{distrito}/tarifas/{denominacion}', [AdminCatalogoController::class, 'guardarTarifa']);
+        Route::patch('/admin/distritos/{distrito}/tarifas/{denominacion}/vigencia', [AdminCatalogoController::class, 'moverVigencia']);
         Route::put('/admin/distritos/{distrito}/tarifas-orden', [AdminCatalogoController::class, 'ordenTarifas']);
+        // firmas de los formularios oficiales
+        Route::get('/admin/firmas', [FirmaController::class, 'index']);
+        Route::post('/admin/cargos-firma', [FirmaController::class, 'guardarCargo']);
+        Route::patch('/admin/cargos-firma/{id}', [FirmaController::class, 'guardarCargo'])->whereNumber('id');
+        Route::delete('/admin/cargos-firma/{id}', [FirmaController::class, 'eliminarCargo'])->whereNumber('id');
+        Route::post('/admin/cargos-firma/{cargo}/firmantes', [FirmaController::class, 'guardarFirmante'])->whereNumber('cargo');
+        Route::delete('/admin/firmantes/{id}', [FirmaController::class, 'eliminarFirmante'])->whereNumber('id');
+        Route::put('/admin/firmas-documento/{tipo}', [FirmaController::class, 'guardarDocumento']);
+        Route::put('/admin/firmas-formato/{tipo}', [FirmaController::class, 'guardarFormato']);
     });
 
     // usuarios, roles y permisos

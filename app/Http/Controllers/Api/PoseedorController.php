@@ -17,11 +17,46 @@ class PoseedorController extends Controller
     public function index(Request $request)
     {
         $permitidos = $request->user()->distritosPermitidos();
+        $usados = $this->usados();
         return Poseedor::with('distrito:id,nombre')
             ->when($permitidos !== null, fn($q) => $q->where(fn($w) => $w->whereIn('distrito_id', $permitidos)->orWhereNull('distrito_id')))
             ->orderByRaw('distrito_id is null desc')->orderBy('distrito_id')->orderByRaw("tipo = 'bodega' desc")->orderBy('orden')->orderBy('nombre')
             ->get()->map(fn(Poseedor $p) => $p->only(['id', 'distrito_id', 'tipo', 'nombre', 'responsable', 'cargo', 'orden', 'activo'])
-                + ['distrito' => $p->distrito?->nombre]);
+                + ['distrito' => $p->distrito?->nombre, 'usado' => $p->tipo === Poseedor::BODEGA || isset($usados[$p->id])]);
+    }
+
+    // ids de poseedores con algo registrado: compras, actas, movimientos (también anulados), saldos de cierre
+    // o filas a medio llenar. Esos no se borran: se desactivan.
+    private function usados(): array
+    {
+        $ids = DB::table('compras')->pluck('poseedor_destino_id')
+            ->merge(DB::table('actas')->pluck('receptor_id'))
+            ->merge(DB::table('movimientos')->whereNotNull('origen_id')->distinct()->pluck('origen_id'))
+            ->merge(DB::table('movimientos')->whereNotNull('destino_id')->distinct()->pluck('destino_id'))
+            ->merge(DB::table('saldos_cierre')->distinct()->pluck('poseedor_id'));
+        foreach (DB::table('borradores')->pluck('datos') as $datos) {
+            $d = json_decode((string) $datos, true) ?: [];
+            foreach (['origen_id', 'destino_id', 'receptor_id', 'poseedor_id'] as $k) {
+                if (!empty($d[$k])) $ids->push((int) $d[$k]);
+            }
+        }
+        return array_flip($ids->map(fn($i) => (int) $i)->unique()->all());
+    }
+
+    // borra una caja o receptor que nunca se usó (por ejemplo, creado por error)
+    public function destroy(Request $request, Poseedor $poseedor)
+    {
+        abort_unless($poseedor->distrito_id ? $request->user()->puedeEditarDistrito($poseedor->distrito_id, 'sistema.usar') : $request->user()->can('sistema.usar'), 403);
+        if ($poseedor->tipo === Poseedor::BODEGA) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['poseedor' => 'Las bodegas no se borran.']);
+        }
+        if (isset($this->usados()[$poseedor->id])) {
+            throw \Illuminate\Validation\ValidationException::withMessages(['poseedor' => "{$poseedor->nombre} ya tiene movimientos o actas: desactívelo en vez de borrarlo."]);
+        }
+        $antes = $poseedor->toArray();
+        $poseedor->forceDelete(); // nunca se usó: no queda nada que conservar (y el nombre vuelve a quedar libre)
+        Bitacora::registrar('eliminar', 'poseedor', $antes['id'], $antes);
+        return response()->noContent();
     }
 
     // solo se crean receptores; las bodegas las crea la instalación (una por distrito y la general)

@@ -81,6 +81,14 @@ class ComprasEntregasTrasladosTest extends TestCase
         $this->comprar($this->bodegaM->id, 'F-102')->assertOk();
     }
 
+    public function test_la_factura_de_una_compra_anulada_se_puede_registrar_de_nuevo(): void
+    {
+        $id = $this->comprar($this->bodegaM->id, 'SALDO-INICIAL')->json('id');
+        $this->comprar($this->bodegaM->id, 'SALDO-INICIAL', 6000, 6100)->assertUnprocessable();
+        $this->deleteJson("/api/compras/{$id}?motivo=Fecha equivocada")->assertNoContent();
+        $this->comprar($this->bodegaM->id, 'SALDO-INICIAL')->assertOk();
+    }
+
     public function test_entrega_a_caja_crea_el_acta_y_la_realizacion_sale_de_la_caja(): void
     {
         $this->comprar($this->bodegaM->id)->assertOk();
@@ -159,5 +167,24 @@ class ComprasEntregasTrasladosTest extends TestCase
         $this->patchJson("/api/poseedores/{$id}", ['responsable' => 'Juan Pérez', 'cargo' => 'ADMINISTRADOR DE RASTRO'])->assertOk();
         $this->postJson('/api/poseedores', ['distrito_id' => $this->metapan->id, 'nombre' => 'RASTRO'])->assertStatus(422);
         $this->assertDatabaseHas('poseedores', ['id' => $id, 'tipo' => 'receptor', 'responsable' => 'Juan Pérez']);
+    }
+
+    public function test_solo_se_borra_un_receptor_sin_uso(): void
+    {
+        $id = $this->postJson('/api/poseedores', ['distrito_id' => $this->metapan->id, 'nombre' => 'POR ERROR'])->assertCreated()->json('id');
+        $this->comprar($this->bodegaM->id);
+        $this->mover(['grupo' => 'entregas', 'tipo' => 'entrega', 'distrito_id' => $this->metapan->id, 'destino_id' => $this->caja->id, 'del' => 1, 'al' => 10])->assertOk();
+
+        $lista = collect($this->getJson('/api/poseedores')->json())->keyBy('id');
+        $this->assertFalse($lista[$id]['usado']);
+        $this->assertTrue($lista[$this->caja->id]['usado']);
+        $this->assertTrue($lista[$this->bodegaM->id]['usado']);
+
+        $this->deleteJson("/api/poseedores/{$this->caja->id}")->assertStatus(422);
+        $this->deleteJson("/api/poseedores/{$this->bodegaM->id}")->assertStatus(422);
+        $this->deleteJson("/api/poseedores/{$id}")->assertNoContent();
+        $this->assertDatabaseMissing('poseedores', ['id' => $id]);
+        // el nombre queda libre otra vez
+        $this->postJson('/api/poseedores', ['distrito_id' => $this->metapan->id, 'nombre' => 'POR ERROR'])->assertCreated();
     }
 }

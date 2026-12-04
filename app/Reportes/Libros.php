@@ -180,7 +180,7 @@ final class Libros
 
         $dia = Carbon::parse($hasta);
         $doc->pie = mb_strtoupper(($d->lugar_firma ?: config('especies.unidad')) . ', ' . $dia->day . ' DE ' . self::MESES[$mes - 1] . ' DE ' . $anio);
-        $doc->firmas('tesorera', 'alcalde');
+        $doc->firmar($hasta);
         return $doc;
     }
 }

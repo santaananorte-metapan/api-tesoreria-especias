@@ -11,6 +11,8 @@ final class Documento
     public array $filas = [];
     public array $lineas = [];
     public array $firmas = [];
+    /** @var array{salto_pagina: bool, espacio_mm: int} */
+    public array $formatoFirmas = ['salto_pagina' => false, 'espacio_mm' => 15];
     public ?string $pie = null;
     public string $orientacion = 'P';
     public string $codigo;
@@ -40,9 +42,11 @@ final class Documento
         return $this;
     }
 
-    public function firmas(string ...$quienes): self
+    // firmas configuradas para este documento (Reportes oficiales → Firmas), con quien ocupaba cada cargo a la fecha
+    public function firmar(string $fecha): self
     {
-        $this->firmas = array_map(fn($q) => config("especies.firmas.$q"), $quienes);
+        $this->firmas = \App\Services\Firmas::para($this->tipo, $fecha);
+        $this->formatoFirmas = \App\Services\Firmas::formato($this->tipo);
         return $this;
     }
 
@@ -52,7 +56,7 @@ final class Documento
             'tipo' => $this->tipo, 'titulo' => $this->titulo, 'archivo' => $this->archivo,
             'codigo' => $this->codigo, 'version' => $this->version, 'vigencia' => $this->vigencia, 'encabezado' => $this->encabezado,
             'lineas' => $this->lineas, 'columnas' => $this->columnas, 'filas' => $this->filas,
-            'pie' => $this->pie, 'firmas' => $this->firmas, 'orientacion' => $this->orientacion,
+            'pie' => $this->pie, 'firmas' => $this->firmas, 'formato_firmas' => $this->formatoFirmas, 'orientacion' => $this->orientacion,
         ];
     }
 

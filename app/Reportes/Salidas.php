@@ -108,12 +108,15 @@ final class Salidas
         if ($fila > $inicioTabla) $hoja->getStyle("A{$inicioTabla}:{$ultima}" . ($fila - 1))->applyFromArray($borde);
 
         $fila++;
+        // firmas en hoja aparte: salto de página antes del pie
+        if ($doc->formatoFirmas['salto_pagina']) $hoja->setBreak('A' . ($fila - 1), \PhpOffice\PhpSpreadsheet\Worksheet\Worksheet::BREAK_ROW);
         if ($doc->pie) {
             $hoja->setCellValue("A{$fila}", $doc->pie);
             $hoja->getStyle("A{$fila}")->getFont()->setBold(true);
-            $fila += 2;
+            $fila++;
         }
-        $fila += 3;
+        // espacio para firmar: una fila por cada 5 mm (mínimo una)
+        $fila += max(1, (int) round($doc->formatoFirmas['espacio_mm'] / 5));
         $pasos = count($doc->firmas) > 1 ? [1, max(1, (int) ceil($n / 2) + 1)] : [1];
         foreach ($doc->firmas as $i => $firma) {
             $col = Coordinate::stringFromColumnIndex($pasos[$i] ?? 1);

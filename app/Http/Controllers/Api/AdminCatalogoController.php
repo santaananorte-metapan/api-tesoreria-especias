@@ -27,6 +27,7 @@ class AdminCatalogoController extends Controller
         $usadas = $this->denominacionesUsadas();
         return Especie::with('denominaciones')->orderBy('orden')->get()->each(function (Especie $e) use ($usadas) {
             $e->denominaciones->each(fn(Denominacion $d) => $d->setAttribute('usada', isset($usadas[$d->id])));
+            $e->setAttribute('usada', $this->especieUsada($e));
         });
     }
 
@@ -48,6 +49,34 @@ class AdminCatalogoController extends Controller
         $especie ? $especie->update($d) : $especie = Especie::create($d);
         Bitacora::registrar($antes ? 'editar' : 'crear', 'especie', $especie->id, $antes, $especie->toArray());
         return $especie->load('denominaciones');
+    }
+
+    // una especie está en uso si tiene compras (lotes, de ahí salen movimientos y saldos) o filas escritas en la hoja de cuadre
+    private function especieUsada(Especie $especie): bool
+    {
+        return DB::table('lotes')->where('especie_id', $especie->id)->exists()
+            || DB::table('movimientos')->where('especie_id', $especie->id)->exists()
+            || DB::table('borradores')->where('hoja', 'like', '%-' . $especie->id)->exists();
+    }
+
+    // borra una especie que nunca se usó; con ella se van sus valores, sus tarifas y su configuración por distrito
+    public function eliminarEspecie(Request $request, Especie $especie)
+    {
+        $this->soloAdmin($request);
+        if ($this->especieUsada($especie)) {
+            throw ValidationException::withMessages(['especie' => 'Esta especie ya está en uso (compras o movimientos): no se borra, solo se desactiva.']);
+        }
+        DB::transaction(function () use ($especie) {
+            $antes = $especie->load('denominaciones')->toArray();
+            $ids = $especie->denominaciones->pluck('id');
+            Tarifa::whereIn('denominacion_id', $ids)->delete();
+            Denominacion::whereIn('id', $ids)->delete();
+            DB::table('distrito_especie')->where('especie_id', $especie->id)->delete();
+            $especie->delete();
+            Bitacora::registrar('eliminar', 'especie', $antes['id'], $antes, null);
+        });
+        Tarifas::limpiar();
+        return ['message' => 'Especie borrada.'];
     }
 
     // orden general de las especies (se arrastra en «1. Especies y valores»): ids en el orden nuevo
@@ -239,23 +268,64 @@ class AdminCatalogoController extends Controller
             ]);
             Tarifas::limpiar();
 
-            $recalculados = 0;
-            if (!empty($d['recalcular'])) {
-                $movs = Movimiento::where('distrito_id', $distrito->id)->where('denominacion_id', $denominacion->id)
-                    ->whereIn('tipo', ['realizacion', 'nula'])->where('fecha', '>=', $d['vigente_desde'])->get();
-                foreach ($movs as $m) {
-                    $vig = Tarifas::vigente($distrito->id, $denominacion->id, $m->fecha->toDateString());
-                    $costo = (float) ($vig?->precio_costo ?? 0);
-                    $venta = $m->tipo === 'realizacion' && $vig?->precio_venta !== null ? (float) $vig->precio_venta : null;
-                    $m->update(['precio_costo' => $costo, 'precio_venta' => $venta,
-                        'monto_costo' => Tarifas::milesimas($m->cantidad * $costo),
-                        'monto_venta' => $venta ? Tarifas::milesimas($m->cantidad * $venta) : 0]);
-                    $recalculados++;
-                }
-            }
+            $recalculados = !empty($d['recalcular']) ? $this->recalcular($distrito, $denominacion, $d['vigente_desde']) : 0;
             Bitacora::registrar($antes ? 'editar' : 'crear', 'tarifa', $t->id, $antes, $t->toArray() + ['recalculados' => $recalculados]);
             return ['tarifa' => $t, 'recalculados' => $recalculados];
         });
+    }
+
+    // cambia la fecha desde la que rige la versión más reciente de una tarifa (p. ej. se guardó con la fecha de hoy
+    // y debía regir desde el mes anterior). No toca precios; con «recalcular» se recalcula desde la fecha más antigua.
+    // Si la fecha nueva alcanza versiones anteriores (en meses abiertos), esta versión las reemplaza.
+    public function moverVigencia(Request $request, Distrito $distrito, Denominacion $denominacion)
+    {
+        $this->soloAdmin($request);
+        $d = $request->validate([
+            'desde' => ['required', 'date_format:Y-m-d'],
+            'nueva' => ['required', 'date_format:Y-m-d'],
+            'recalcular' => ['sometimes', 'boolean'],
+        ]);
+        $versiones = Tarifa::where(['distrito_id' => $distrito->id, 'denominacion_id' => $denominacion->id])->orderByDesc('vigente_desde')->get();
+        $ultima = $versiones->first();
+        if (!$ultima || $ultima->vigente_desde->toDateString() !== $d['desde']) {
+            throw ValidationException::withMessages(['nueva' => 'Solo se cambia la fecha de la versión más reciente de la tarifa.']);
+        }
+        $fmt = fn(string $f) => Carbon::parse($f)->format('d/m/Y');
+        $cerrado = $this->cerradoHasta($distrito);
+        if ($cerrado && min($d['desde'], $d['nueva']) <= $cerrado) {
+            throw ValidationException::withMessages(['nueva' => 'Las fechas deben ser posteriores al último mes cerrado (' . $fmt($cerrado) . ').']);
+        }
+        if ($d['nueva'] === $d['desde']) return ['tarifa' => $ultima, 'recalculados' => 0, 'reemplazadas' => 0];
+        // versiones que quedan entre la fecha nueva y la actual: esta versión rige ahora en su lugar
+        $tapadas = $versiones->slice(1)->filter(fn($t) => $t->vigente_desde->toDateString() >= $d['nueva']);
+
+        return DB::transaction(function () use ($d, $distrito, $denominacion, $ultima, $tapadas) {
+            $antes = $ultima->toArray() + ['reemplazadas' => $tapadas->map->toArray()->values()->all()];
+            Tarifa::whereKey($tapadas->modelKeys())->delete();
+            $ultima->update(['vigente_desde' => $d['nueva']]);
+            Tarifas::limpiar();
+            $recalculados = !empty($d['recalcular']) ? $this->recalcular($distrito, $denominacion, min($d['desde'], $d['nueva'])) : 0;
+            Bitacora::registrar('editar', 'tarifa', $ultima->id, $antes, $ultima->fresh()->toArray() + ['recalculados' => $recalculados]);
+            return ['tarifa' => $ultima, 'recalculados' => $recalculados, 'reemplazadas' => $tapadas->count()];
+        });
+    }
+
+    // vuelve a poner costo y venta, según la tarifa vigente en su fecha, a lo registrado desde una fecha (meses abiertos)
+    private function recalcular(Distrito $distrito, Denominacion $denominacion, string $desde): int
+    {
+        $cerrado = $this->cerradoHasta($distrito);
+        $movs = Movimiento::where('distrito_id', $distrito->id)->where('denominacion_id', $denominacion->id)
+            ->whereIn('tipo', ['realizacion', 'nula'])->where('fecha', '>=', $desde)
+            ->when($cerrado, fn($q) => $q->where('fecha', '>', $cerrado))->get();
+        foreach ($movs as $m) {
+            $vig = Tarifas::vigente($distrito->id, $denominacion->id, $m->fecha->toDateString());
+            $costo = (float) ($vig?->precio_costo ?? 0);
+            $venta = $m->tipo === 'realizacion' && $vig?->precio_venta !== null ? (float) $vig->precio_venta : null;
+            $m->update(['precio_costo' => $costo, 'precio_venta' => $venta,
+                'monto_costo' => Tarifas::milesimas($m->cantidad * $costo),
+                'monto_venta' => $venta ? Tarifas::milesimas($m->cantidad * $venta) : 0]);
+        }
+        return $movs->count();
     }
 
     // último día del último mes cerrado del distrito (null si no hay)

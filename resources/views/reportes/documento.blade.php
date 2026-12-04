@@ -58,9 +58,11 @@
   </tbody>
 </table>
 
+@php($ff = $doc['formato_firmas'] ?? ['salto_pagina' => false, 'espacio_mm' => 15])
+@if($ff['salto_pagina'])<pagebreak />@endif
 <table style="width:100%; margin-top:10px; page-break-inside:avoid;">
   @if($doc['pie'])<tr><td class="pie">{{ $doc['pie'] }}</td></tr>@endif
-  <tr><td style="height:60px;"></td></tr>
+  <tr><td style="height:{{ (int) $ff['espacio_mm'] }}mm;"></td></tr>
   <tr><td align="center">
     <table style="width:{{ count($doc['firmas']) > 1 ? '100%' : '45%' }}; text-align:center; font-weight:bold;">
       <tr>

@@ -9,6 +9,7 @@ use App\Services\Cierres;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 // Estado de los meses de un distrito, cierre y reapertura (solo administrador) y PDF emitidos al cerrar.
 class PeriodoController extends Controller
@@ -41,6 +42,32 @@ class PeriodoController extends Controller
         abort_unless($request->user()->can('sistema.usar'), 403, 'No tiene permiso para cerrar meses.');
         Cierres::cerrar($distrito, $anio, $mes, $request->user());
         return $this->index($request->merge(['anio' => $anio]), $distrito);
+    }
+
+    // cierra el mes en todos los distritos activos (y antes, en orden, los meses anteriores con movimientos).
+    // Cada distrito se cierra por separado: si uno tiene pendientes, se informa y los demás se cierran igual.
+    public function cerrarTodos(Request $request, int $anio, int $mes)
+    {
+        abort_unless($request->user()->can('sistema.usar'), 403, 'No tiene permiso para cerrar meses.');
+        abort_unless($mes >= 1 && $mes <= 12, 422, 'Mes inválido.');
+
+        return Distrito::where('activo', true)->orderBy('codigo')->get()->map(function (Distrito $d) use ($anio, $mes, $request) {
+            $base = ['distrito_id' => $d->id, 'nombre' => $d->nombre];
+            if (Periodo::where(['distrito_id' => $d->id, 'anio' => $anio, 'mes' => $mes, 'estado' => 'cerrado'])->exists()) {
+                return $base + ['resultado' => 'ya_cerrado', 'mensaje' => 'Ya estaba cerrado.'];
+            }
+            try {
+                $previos = Cierres::pendientes($d->id, $anio, $mes)['anteriores_abiertos'];
+                foreach ($previos as $ym) {
+                    Cierres::cerrar($d, (int) substr($ym, 0, 4), (int) substr($ym, 5, 2), $request->user());
+                }
+                Cierres::cerrar($d, $anio, $mes, $request->user());
+                $extra = $previos ? ' También se cerraron antes: ' . implode(', ', $previos) . '.' : '';
+                return $base + ['resultado' => 'cerrado', 'mensaje' => 'Cerrado.' . $extra];
+            } catch (ValidationException $e) {
+                return $base + ['resultado' => 'error', 'mensaje' => collect($e->errors())->flatten()->first()];
+            }
+        })->values();
     }
 
     public function reabrir(Request $request, Distrito $distrito, int $anio, int $mes)

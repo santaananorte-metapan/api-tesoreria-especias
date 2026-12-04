@@ -27,7 +27,8 @@ class HojaController extends Controller
             'especie' => $especie->only(['id', 'nombre', 'unidades']),
             'anio' => $anio, 'mes' => $mes,
             'periodo' => ['estado' => $periodo->estado],
-            'fecha_defecto' => HojaCuadre::limites($anio, $mes)[1],
+            // último día del mes, sin pasar de hoy (no se registran movimientos con fecha futura)
+            'fecha_defecto' => max(HojaCuadre::limites($anio, $mes)[0], min(HojaCuadre::limites($anio, $mes)[1], today()->toDateString())),
             'puede_editar' => !$periodo->cerrado() && $request->user()->puedeEditarDistrito($distrito->id, 'sistema.usar'),
             'poseedores' => Poseedor::where('distrito_id', $distrito->id)->where('activo', true)->orderBy('orden')
                 ->get(['id', 'tipo', 'nombre']),

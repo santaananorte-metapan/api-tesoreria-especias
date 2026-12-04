@@ -103,7 +103,7 @@ final class Controles
             }
             $doc->fila(array_merge(['TOTAL', ''], array_map(fn($d) => $totales[$d->id] ?? 0, $distritos->all()), [array_sum($totales)]), 'total');
         }
-        $doc->firmas('tesorera');
+        $doc->firmar(HojaCuadre::limites($anio, $mes)[1]);
         return $doc;
     }
 
@@ -186,7 +186,7 @@ final class Controles
         $doc->lineas = $prefijoMes
             ? [config('especies.alcaldia'), $d->nombre_oficial ?? mb_strtoupper($d->nombre), $prefijoMes . 'FIN DE ' . $mesTexto, $titulo]
             : [config('especies.alcaldia'), $d->nombre_oficial ?? mb_strtoupper($d->nombre), $titulo, $mesTexto];
-        $doc->firmas('tesorera');
+        $doc->firmar(HojaCuadre::limites($anio, $mes)[1]);
         return $doc;
     }
 }

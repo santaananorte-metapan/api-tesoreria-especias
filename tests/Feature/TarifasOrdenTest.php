@@ -56,4 +56,30 @@ class TarifasOrdenTest extends TestCase
         $this->assertSame([$b->id, $a->id, $c->id], $filas->pluck('especie_id')->all());
         $this->assertFalse($filas->firstWhere('especie_id', $c->id)['activa']);
     }
+
+    public function test_cambiar_la_fecha_de_la_version_mas_reciente(): void
+    {
+        Sanctum::actingAs($this->usuario('editor', 'Editor'));
+        $d = Distrito::create(['codigo' => 'D01', 'nombre' => 'Metapán', 'nombre_oficial' => 'DISTRITO DE METAPÁN']);
+        $e = Especie::create(['nombre' => 'Fiestas', 'unidades' => false]);
+        $den = Denominacion::create(['especie_id' => $e->id, 'valor' => 0.25]);
+        Tarifa::create(['distrito_id' => $d->id, 'denominacion_id' => $den->id, 'vigente_desde' => '2025-01-01', 'precio_costo' => 0.01]);
+        Tarifa::create(['distrito_id' => $d->id, 'denominacion_id' => $den->id, 'vigente_desde' => '2026-12-03', 'precio_costo' => 0.015]);
+        $url = "/api/admin/distritos/{$d->id}/tarifas/{$den->id}/vigencia";
+
+        $fechas = fn() => Tarifa::orderBy('vigente_desde')->get()->map(fn($t) => $t->vigente_desde->toDateString())->all();
+
+        // solo la más reciente
+        $this->patchJson($url, ['desde' => '2025-01-01', 'nueva' => '2025-02-01'])->assertUnprocessable();
+
+        $this->patchJson($url, ['desde' => '2026-12-03', 'nueva' => '2026-11-01'])->assertOk()->assertJsonPath('reemplazadas', 0);
+        $this->assertSame(['2025-01-01', '2026-11-01'], $fechas());
+        $this->assertSame(0.015, (float) Tarifa::whereDate('vigente_desde', '2026-11-01')->value('precio_costo'));
+
+        // otra versión guardada con la fecha de hoy y llevada a la misma fecha: reemplaza a la del 01/11
+        Tarifa::create(['distrito_id' => $d->id, 'denominacion_id' => $den->id, 'vigente_desde' => '2026-12-03', 'precio_costo' => 0.02, 'descripcion' => 'EJEMPLO']);
+        $this->patchJson($url, ['desde' => '2026-12-03', 'nueva' => '2026-11-01'])->assertOk()->assertJsonPath('reemplazadas', 1);
+        $this->assertSame(['2025-01-01', '2026-11-01'], $fechas());
+        $this->assertSame('EJEMPLO', Tarifa::whereDate('vigente_desde', '2026-11-01')->value('descripcion'));
+    }
 }
