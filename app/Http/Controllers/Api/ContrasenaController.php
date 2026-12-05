@@ -10,20 +10,23 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Throwable;
 
-// Recuperación de contraseña por correo (como el panel de referencia): se pide el enlace con el usuario o el
-// correo, el enlace abre la SPA en /restablecer y ahí se pone la contraseña nueva. Rutas públicas con límite.
+// Recuperación de contraseña por correo (como el panel de referencia): se pide el enlace con el correo
+// registrado, el enlace abre la SPA en /restablecer y ahí se pone la contraseña nueva. Rutas públicas con límite.
 class ContrasenaController extends Controller
 {
-    // la respuesta es la misma exista o no el usuario: no revela qué usuarios o correos hay
-    private const MENSAJE_ENVIO = 'Si el usuario existe y tiene un correo registrado, le enviamos un enlace para poner una contraseña nueva. Revise su bandeja de entrada (y la carpeta de spam).';
+    // la respuesta es la misma exista o no el correo: no revela qué correos hay
+    private const MENSAJE_ENVIO = 'Si el correo está registrado en un usuario, le enviamos un enlace para poner una contraseña nueva. Revise su bandeja de entrada (y la carpeta de spam).';
 
-    // POST /contrasena/olvido {usuario}: usuario o correo
+    // POST /contrasena/olvido {email}: solo el correo registrado (no el nombre de usuario)
     public function enviar(Request $request)
     {
-        $request->validate(['usuario' => ['required', 'string', 'max:100']], ['usuario.required' => 'Escriba su usuario o su correo.']);
-        $dato = mb_strtolower(trim($request->usuario));
+        $request->merge(['email' => mb_strtolower(trim((string) $request->email))]);
+        $request->validate(['email' => ['required', 'email', 'max:100']], [
+            'email.required' => 'Escriba su correo.',
+            'email.email' => 'Escriba un correo válido.',
+        ]);
 
-        $u = Administrador::where('usuario', $dato)->orWhere(fn($q) => $q->whereNotNull('email')->where('email', $dato))->first();
+        $u = Administrador::where('email', $request->email)->first();
         if ($u && $u->estado && $u->email) {
             try {
                 $estado = $this->broker()->sendResetLink(['email' => $u->email]);

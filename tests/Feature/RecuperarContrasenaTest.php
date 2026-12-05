@@ -11,14 +11,14 @@ class RecuperarContrasenaTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_pide_enlace_por_usuario_y_pone_contrasena_nueva(): void
+    public function test_pide_enlace_por_correo_y_pone_contrasena_nueva(): void
     {
         Notification::fake();
         $u = $this->usuario('editor', 'Ana');
         $u->update(['email' => 'ana@prueba.test']);
         $viejo = $u->createToken('web')->plainTextToken;
 
-        $this->postJson('/api/contrasena/olvido', ['usuario' => strtoupper($u->usuario)])->assertOk()->assertJsonPath('success', true);
+        $this->postJson('/api/contrasena/olvido', ['email' => ' ANA@prueba.test '])->assertOk()->assertJsonPath('success', true);
 
         $token = null;
         Notification::assertSentTo($u, RestablecerContrasena::class, function (RestablecerContrasena $n) use (&$token, $u) {
@@ -42,14 +42,24 @@ class RecuperarContrasenaTest extends TestCase
         $this->postJson('/api/login', ['usuario' => $u->usuario, 'password' => 'NuevaClave2026'])->assertOk();
     }
 
-    public function test_misma_respuesta_si_no_existe_o_no_tiene_correo(): void
+    public function test_misma_respuesta_si_el_correo_no_existe(): void
     {
         Notification::fake();
-        $sinCorreo = $this->usuario('editor', 'Sin correo');
+        $this->usuario('editor', 'Sin correo');
 
-        $a = $this->postJson('/api/contrasena/olvido', ['usuario' => 'nadie'])->assertOk()->json('message');
-        $b = $this->postJson('/api/contrasena/olvido', ['usuario' => $sinCorreo->usuario])->assertOk()->json('message');
-        $this->assertSame($a, $b);
+        $this->postJson('/api/contrasena/olvido', ['email' => 'nadie@prueba.test'])->assertOk()
+            ->assertJsonPath('success', true);
+        Notification::assertNothingSent();
+    }
+
+    public function test_ya_no_acepta_el_nombre_de_usuario(): void
+    {
+        Notification::fake();
+        $u = $this->usuario('editor', 'Ana');
+        $u->update(['email' => 'ana@prueba.test']);
+
+        $this->postJson('/api/contrasena/olvido', ['email' => $u->usuario])->assertStatus(422)->assertJsonValidationErrors('email');
+        $this->postJson('/api/contrasena/olvido', ['usuario' => $u->usuario])->assertStatus(422)->assertJsonValidationErrors('email');
         Notification::assertNothingSent();
     }
 }
