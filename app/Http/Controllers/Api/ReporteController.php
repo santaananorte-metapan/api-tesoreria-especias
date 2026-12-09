@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Bitacora;
 use App\Models\Distrito;
 use App\Models\Especie;
 use App\Reportes\Controles;
@@ -41,6 +42,11 @@ class ReporteController extends Controller
             'saldos' => Controles::saldos($distrito, $d['anio'], $d['mes']),
             'global' => Controles::global($d['anio'], $d['mes']),
         };
+
+        // descargas en PDF o Excel (ver el reporte en pantalla no se registra)
+        if (in_array($d['formato'] ?? 'json', ['pdf', 'xlsx'], true)) {
+            Bitacora::registrar('descargar', 'reporte', $tipo, null, $d + ['archivo' => $doc->archivo]);
+        }
 
         return match ($d['formato'] ?? 'json') {
             'pdf' => response(Salidas::pdf($doc), 200, [

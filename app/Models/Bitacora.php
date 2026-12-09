@@ -16,6 +16,13 @@ class Bitacora extends Model
     protected $fillable = ['user_id', 'accion', 'entidad', 'entidad_id', 'antes', 'despues', 'motivo', 'ip'];
     protected $casts = ['antes' => 'array', 'despues' => 'array'];
 
+    // la bitácora solo crece: ningún código puede cambiar ni borrar un registro
+    protected static function booted(): void
+    {
+        static::updating(fn() => throw new \LogicException('La bitácora no se puede modificar.'));
+        static::deleting(fn() => throw new \LogicException('La bitácora no se puede borrar.'));
+    }
+
     public function usuario(): BelongsTo { return $this->belongsTo(Administrador::class, 'user_id'); }
 
     // registra una accion; nunca se modifica ni se borra

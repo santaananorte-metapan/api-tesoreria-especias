@@ -42,6 +42,8 @@ class AuthController extends Controller
         // mismo mensaje si el usuario no existe o la contraseña no coincide: no revela qué usuarios existen
         if (!$usuario || !Hash::check($request->password, $usuario->password)) {
             RateLimiter::hit($clave, 60);
+            // contraseña equivocada de un usuario que existe (nunca se guarda la contraseña escrita)
+            if ($usuario) Bitacora::create(['user_id' => $usuario->id, 'accion' => 'login_fallido', 'entidad' => 'usuario', 'entidad_id' => $usuario->id, 'ip' => $request->ip()]);
             return response()->json([
                 'success' => false, 'status' => 'INVALID_CREDENTIALS',
                 'message' => 'Usuario o contraseña incorrectos.',
@@ -72,6 +74,7 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
+        Bitacora::registrar('logout', 'usuario', $request->user()->id);
         $request->user()->currentAccessToken()?->delete();
         return response()->json(['success' => true, 'message' => 'Sesión cerrada correctamente.']);
     }

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Acta;
+use App\Models\Bitacora;
 use App\Models\Movimiento;
 use App\Models\Poseedor;
 use App\Models\Administrador;
@@ -30,6 +31,7 @@ final class Actas
                 'recibe_nombre' => $receptor->responsable ?: $receptor->nombre, 'recibe_cargo' => $receptor->cargo,
                 'entrega_nombre' => $usuario->nombre, 'user_id' => $usuario->id,
             ]);
+            Bitacora::registrar('crear', 'acta', $acta->id, null, $acta->only(['anio', 'numero', 'fecha', 'distrito_id', 'receptor_id', 'recibe_nombre']));
         }
         Movimiento::whereIn('id', $entregas->pluck('id'))->update(['acta_id' => $acta->id]);
         self::limpiar();
@@ -46,6 +48,10 @@ final class Actas
         if ($vacias->isEmpty()) return;
         // los movimientos revertidos que apuntaban a ella la sueltan (la bitácora conserva la historia)
         Movimiento::withTrashed()->whereIn('acta_id', $vacias)->update(['acta_id' => null]);
+        foreach (Acta::whereIn('id', $vacias)->get() as $acta) {
+            Bitacora::registrar('eliminar', 'acta', $acta->id, $acta->only(['anio', 'numero', 'fecha', 'distrito_id', 'receptor_id', 'recibe_nombre']), null,
+                'Se quitaron todas sus entregas antes de imprimirla');
+        }
         Acta::whereIn('id', $vacias)->delete();
     }
 }

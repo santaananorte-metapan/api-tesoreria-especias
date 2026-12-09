@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\ActaController;
+use App\Http\Controllers\Api\BitacoraController;
 use App\Http\Controllers\Api\AdminCatalogoController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BusquedaController;
@@ -13,7 +14,6 @@ use App\Http\Controllers\Api\MovimientoController;
 use App\Http\Controllers\Api\ParaleloController;
 use App\Http\Controllers\Api\PeriodoController;
 use App\Http\Controllers\Api\PoseedorController;
-use App\Http\Controllers\Api\PruebasController;
 use App\Http\Controllers\Api\ReporteController;
 use App\Http\Controllers\Api\RolController;
 use App\Http\Controllers\Api\UsuarioController;
@@ -77,7 +77,6 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
     });
     Route::get('/reportes/{tipo}', [ReporteController::class, 'show'])->middleware('permission:sistema.usar');
     // SOLO PRUEBAS: quitar en producción (botón «Borrar todo» del encabezado)
-    Route::post('/pruebas/borrar-todo', [PruebasController::class, 'borrarTodo'])->middleware('permission:sistema.usar');
     Route::post('/paralelo/comparar', [ParaleloController::class, 'comparar'])->middleware('permission:sistema.usar');
 
     // catálogos, configuración y tarifas
@@ -115,6 +114,9 @@ Route::middleware(['auth:sanctum', 'usuario.activo'])->group(function () {
         Route::get('/admin/usuarios/{usuario}', [UsuarioController::class, 'show']);
         Route::post('/admin/usuarios', [UsuarioController::class, 'store']);
         Route::patch('/admin/usuarios/{usuario}', [UsuarioController::class, 'update']);
+        // bitácora: quién hizo qué y cuándo (solo lectura)
+        Route::get('/admin/bitacora', [BitacoraController::class, 'index']);
+        Route::get('/admin/bitacora/opciones', [BitacoraController::class, 'opciones']);
     });
     Route::middleware('permission:seguridad.gestionar')->group(function () {
         Route::post('/admin/roles', [RolController::class, 'store']);
